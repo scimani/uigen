@@ -6,7 +6,7 @@ import {
   createImportMap,
   createPreviewHTML,
 } from "@/lib/transform/jsx-transformer";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, MonitorSmartphone } from "lucide-react";
 
 export function PreviewFrame() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -101,31 +101,23 @@ export function PreviewFrame() {
   if (error) {
     if (error === "firstLoad") {
       return (
-        <div className="h-full flex items-center justify-center p-8 bg-gray-50">
-          <div className="text-center max-w-md">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 mb-4">
-              <svg
-                className="h-8 w-8 text-blue-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 10V3L4 14h7v7l9-11h-7z"
-                />
-              </svg>
+        <div
+          className="h-full flex items-center justify-center"
+          style={{
+            backgroundColor: "#f8fafc",
+            backgroundImage: "radial-gradient(circle, #cbd5e1 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        >
+          <div className="text-center bg-white/80 backdrop-blur-sm rounded-3xl px-8 py-7 border border-white shadow-2xl shadow-neutral-200/60 max-w-[260px]">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-100 border border-indigo-100/80 mb-4 shadow-sm">
+              <MonitorSmartphone className="h-6 w-6 text-indigo-400" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Welcome to UI Generator
+            <h3 className="text-[14px] font-semibold text-neutral-800 mb-1.5 tracking-tight">
+              Live canvas
             </h3>
-            <p className="text-sm text-gray-600 mb-3">
-              Start building React components with AI assistance
-            </p>
-            <p className="text-xs text-gray-500">
-              Ask the AI to create your first component to see it live here
+            <p className="text-[12.5px] text-neutral-400 leading-relaxed">
+              Your component renders here instantly as it&apos;s generated
             </p>
           </div>
         </div>
@@ -133,18 +125,22 @@ export function PreviewFrame() {
     }
 
     return (
-      <div className="h-full flex items-center justify-center p-8 bg-gray-50">
-        <div className="text-center max-w-md">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 mb-4">
-            <AlertCircle className="h-8 w-8 text-gray-400" />
+      <div
+        className="h-full flex items-center justify-center"
+        style={{
+          backgroundColor: "#fafafa",
+          backgroundImage: "radial-gradient(circle, #e2e8f0 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+        }}
+      >
+        <div className="text-center bg-white/90 backdrop-blur-sm rounded-3xl px-8 py-7 border border-red-100/60 shadow-xl max-w-xs">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-red-50 border border-red-100 mb-4">
+            <AlertCircle className="h-6 w-6 text-red-400" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">
-            No Preview Available
+          <h3 className="text-[14px] font-semibold text-neutral-900 mb-2 tracking-tight">
+            Preview error
           </h3>
-          <p className="text-sm text-gray-500">{error}</p>
-          <p className="text-xs text-gray-400 mt-2">
-            Start by creating a React component using the AI assistant
-          </p>
+          <p className="text-[12.5px] text-neutral-500 leading-relaxed">{error}</p>
         </div>
       </div>
     );

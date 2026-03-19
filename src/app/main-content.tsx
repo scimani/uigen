@@ -14,7 +14,6 @@ import { CodeEditor } from "@/components/editor/CodeEditor";
 import { PreviewFrame } from "@/components/preview/PreviewFrame";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeaderActions } from "@/components/HeaderActions";
-import { Card } from "@/components/ui/Card";
 
 interface MainContentProps {
   user?: {
@@ -37,79 +36,83 @@ export function MainContent({ user, project }: MainContentProps) {
   return (
     <FileSystemProvider initialData={project?.data}>
       <ChatProvider projectId={project?.id} initialMessages={project?.messages}>
-        <div className="h-screen w-screen overflow-hidden bg-neutral-50">
+        <div className="h-screen w-screen overflow-hidden bg-neutral-100/60">
           <ResizablePanelGroup direction="horizontal" className="h-full">
-            {/* Left Panel - Chat */}
+
+            {/* Left Panel — Chat */}
             <ResizablePanel defaultSize={35} minSize={25} maxSize={50}>
               <div className="h-full flex flex-col bg-white">
-                {/* Chat Header */}
-                <div className="h-14 flex items-center px-6 border-b border-neutral-200/60">
-                  <h1 className="text-lg font-semibold text-neutral-900 tracking-tight">React Component Generator</h1>
+
+                {/* Brand header */}
+                <div className="h-[52px] flex items-center px-4 border-b border-neutral-100 gap-2.5 flex-shrink-0">
+                  {/* Logo mark */}
+                  <div className="relative flex-shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-700 flex items-center justify-center shadow-md shadow-indigo-200/60">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-white" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                      </svg>
+                      <div className="absolute inset-0 rounded-xl bg-gradient-to-b from-white/20 to-transparent" />
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[13px] font-bold text-neutral-900 tracking-tight">UIGen</span>
+                  </div>
                 </div>
 
-                {/* Info Card */}
-                <div className="px-4 pt-4">
-                  <Card
-                    title="Welcome! 👋"
-                    description="Tell me what you'd like to build and I'll bring it to life for you."
-                  />
-                </div>
-
-                {/* Chat Content */}
+                {/* Chat content */}
                 <div className="flex-1 overflow-hidden">
                   <ChatInterface />
                 </div>
               </div>
             </ResizablePanel>
 
-            <ResizableHandle className="w-[1px] bg-neutral-200 hover:bg-neutral-300 transition-colors" />
+            {/* Resize handle */}
+            <ResizableHandle className="w-px bg-neutral-200/80 hover:bg-indigo-300/60 transition-colors duration-150 data-[resize-handle-state=drag]:bg-indigo-400" />
 
-            {/* Right Panel - Preview/Code */}
+            {/* Right Panel — Preview / Code */}
             <ResizablePanel defaultSize={65}>
               <div className="h-full flex flex-col bg-white">
-                {/* Top Bar */}
-                <div className="h-14 border-b border-neutral-200/60 px-6 flex items-center justify-between bg-neutral-50/50">
+
+                {/* Top bar */}
+                <div className="h-[52px] border-b border-neutral-100 px-4 flex items-center justify-between flex-shrink-0">
                   <Tabs
                     value={activeView}
-                    onValueChange={(v) =>
-                      setActiveView(v as "preview" | "code")
-                    }
+                    onValueChange={(v) => setActiveView(v as "preview" | "code")}
                   >
-                    <TabsList className="bg-white/60 border border-neutral-200/60 p-0.5 h-9 shadow-sm">
-                      <TabsTrigger value="preview" className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-600 px-4 py-1.5 text-sm font-medium transition-all">Preview</TabsTrigger>
-                      <TabsTrigger value="code" className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-600 px-4 py-1.5 text-sm font-medium transition-all">Code</TabsTrigger>
+                    <TabsList className="bg-neutral-100 border-0 p-0.5 h-8 rounded-xl gap-0.5">
+                      <TabsTrigger
+                        value="preview"
+                        className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-500 px-4 h-7 text-[12.5px] font-medium transition-all rounded-lg"
+                      >
+                        Preview
+                      </TabsTrigger>
+                      <TabsTrigger
+                        value="code"
+                        className="data-[state=active]:bg-white data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm text-neutral-500 px-4 h-7 text-[12.5px] font-medium transition-all rounded-lg"
+                      >
+                        Code
+                      </TabsTrigger>
                     </TabsList>
                   </Tabs>
                   <HeaderActions user={user} projectId={project?.id} />
                 </div>
 
-                {/* Content Area */}
-                <div className="flex-1 overflow-hidden bg-neutral-50">
+                {/* Content area */}
+                <div className="flex-1 overflow-hidden">
                   {activeView === "preview" ? (
-                    <div className="h-full bg-white">
-                      <PreviewFrame />
-                    </div>
+                    <PreviewFrame />
                   ) : (
-                    <ResizablePanelGroup
-                      direction="horizontal"
-                      className="h-full"
-                    >
-                      {/* File Tree */}
-                      <ResizablePanel
-                        defaultSize={30}
-                        minSize={20}
-                        maxSize={50}
-                      >
-                        <div className="h-full bg-neutral-50 border-r border-neutral-200">
+                    <ResizablePanelGroup direction="horizontal" className="h-full">
+                      <ResizablePanel defaultSize={28} minSize={20} maxSize={50}>
+                        <div className="h-full bg-neutral-50 border-r border-neutral-100">
                           <FileTree />
                         </div>
                       </ResizablePanel>
-
-                      <ResizableHandle className="w-[1px] bg-neutral-200 hover:bg-neutral-300 transition-colors" />
-
-                      {/* Code Editor */}
-                      <ResizablePanel defaultSize={70}>
-                        <div className="h-full bg-white">
+                      <ResizableHandle className="w-px bg-neutral-200/80 hover:bg-indigo-300/60 transition-colors duration-150" />
+                      <ResizablePanel defaultSize={72}>
+                        <div className="h-full">
                           <CodeEditor />
                         </div>
                       </ResizablePanel>
@@ -118,6 +121,7 @@ export function MainContent({ user, project }: MainContentProps) {
                 </div>
               </div>
             </ResizablePanel>
+
           </ResizablePanelGroup>
         </div>
       </ChatProvider>

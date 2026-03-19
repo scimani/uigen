@@ -1,7 +1,8 @@
 "use client";
 
 import { ChangeEvent, FormEvent, KeyboardEvent } from "react";
-import { Send } from "lucide-react";
+import { ArrowUp, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface MessageInputProps {
   input: string;
@@ -20,32 +21,70 @@ export function MessageInput({
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       const form = e.currentTarget.form;
-      if (form) {
-        form.requestSubmit();
-      }
+      if (form) form.requestSubmit();
     }
   };
 
+  const canSubmit = !isLoading && !!input.trim();
+
   return (
-    <form onSubmit={handleSubmit} className="relative p-4 bg-white border-t border-neutral-200/60">
-      <div className="relative max-w-4xl mx-auto">
-        <textarea
-          value={input}
-          onChange={handleInputChange}
-          onKeyDown={handleKeyDown}
-          placeholder="Describe the React component you want to create..."
-          disabled={isLoading}
-          className="w-full min-h-[80px] max-h-[200px] pl-4 pr-14 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-neutral-900 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500/50 focus:bg-white transition-all placeholder:text-neutral-400 text-[15px] font-normal shadow-sm"
-          rows={3}
-        />
-        <button 
-          type="submit" 
-          disabled={isLoading || !input.trim()}
-          className="absolute right-3 bottom-3 p-2.5 rounded-lg transition-all hover:bg-blue-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent group"
-        >
-          <Send className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isLoading || !input.trim() ? 'text-neutral-300' : 'text-blue-600'}`} />
-        </button>
-      </div>
-    </form>
+    <div className="px-4 pb-4 pt-2">
+      <form onSubmit={handleSubmit}>
+        {/* Floating card */}
+        <div className={cn(
+          "rounded-2xl border bg-white overflow-hidden transition-all duration-200",
+          isLoading
+            ? "border-neutral-200 shadow-md shadow-neutral-100/60"
+            : "border-neutral-200 shadow-lg shadow-neutral-200/60 focus-within:border-indigo-300/70 focus-within:shadow-xl focus-within:shadow-indigo-100/40"
+        )}>
+          <textarea
+            value={input}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+            placeholder="Describe the component you want to build..."
+            disabled={isLoading}
+            className="w-full min-h-[88px] max-h-[180px] px-4 pt-3.5 pb-2 text-[13.5px] text-neutral-900 placeholder:text-neutral-400 bg-transparent resize-none focus:outline-none leading-relaxed disabled:opacity-60"
+            rows={3}
+          />
+
+          {/* Action bar */}
+          <div className="flex items-center justify-between px-3 pb-2.5 pt-1 border-t border-neutral-50">
+            {/* Left: status hint */}
+            <div className="flex items-center gap-1.5 h-5">
+              {isLoading ? (
+                <>
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:0ms]" />
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:120ms]" />
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:240ms]" />
+                  <span className="text-[11px] text-indigo-400 ml-0.5 font-medium">Generating…</span>
+                </>
+              ) : (
+                <span className="text-[11px] text-neutral-400">
+                  ↵ send &nbsp;·&nbsp; ⇧↵ newline
+                </span>
+              )}
+            </div>
+
+            {/* Right: submit button */}
+            <button
+              type="submit"
+              disabled={!canSubmit}
+              className={cn(
+                "w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-150",
+                canSubmit
+                  ? "bg-indigo-600 hover:bg-indigo-700 active:scale-90 shadow-md shadow-indigo-300/50 cursor-pointer"
+                  : "bg-neutral-100 cursor-not-allowed"
+              )}
+            >
+              {isLoading ? (
+                <Loader2 className="h-3.5 w-3.5 text-neutral-400 animate-spin" />
+              ) : (
+                <ArrowUp className={cn("h-4 w-4", canSubmit ? "text-white" : "text-neutral-400")} />
+              )}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
   );
 }
